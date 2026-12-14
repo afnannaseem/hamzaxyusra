@@ -1,4 +1,5 @@
 import Ornament from './Ornament.jsx';
+import { Garland } from './Floral.jsx';
 import { couple, events } from '../data.js';
 import { day, month, weekday, year } from '../format.js';
 
@@ -10,6 +11,7 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="arch">
+        <Garland className="arch-crown enter enter-fade" />
         <div className="arch-inner">
           <p className="bismillah enter enter-fade" lang="ar" dir="rtl">
             بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ

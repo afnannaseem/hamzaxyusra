@@ -1,5 +1,6 @@
 import Reveal from './Reveal.jsx';
 import Ornament from './Ornament.jsx';
+import { Garland } from './Floral.jsx';
 import { couple, events, rsvp } from '../data.js';
 import { fullDate } from '../format.js';
 
@@ -38,6 +39,7 @@ export default function Closing() {
             {couple.groom} <span>&amp;</span> {couple.bride}
           </p>
           <p className="footer-date">{fullDate(events[0].start)}</p>
+          <Garland className="footer-floral" flip />
         </Reveal>
       </footer>
     </>

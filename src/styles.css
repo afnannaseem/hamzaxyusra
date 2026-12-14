@@ -45,7 +45,12 @@ body {
   margin: 0;
   min-height: 100svh;
   background-color: var(--ivory);
-  background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%), var(--pattern);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(circle at 0% 20%, rgba(242, 191, 188, 0.28), transparent 35%),
+    radial-gradient(circle at 100% 55%, rgba(155, 185, 143, 0.22), transparent 35%),
+    radial-gradient(circle at 0% 90%, rgba(247, 201, 166, 0.25), transparent 35%),
+    var(--pattern);
   color: var(--ink);
   font-family: var(--font-serif);
   font-size: 18px;
@@ -123,78 +128,151 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 22px;
   padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
   background-color: var(--ivory);
-  background-image: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.85), transparent 65%), var(--pattern);
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.85), transparent 60%),
+    radial-gradient(circle at 0% 0%, rgba(242, 191, 188, 0.35), transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(155, 185, 143, 0.3), transparent 40%),
+    var(--pattern);
   overflow: hidden;
 }
 
+.intro-floral {
+  position: absolute;
+  left: 50%;
+  width: min(118vw, 620px);
+  margin-left: calc(min(118vw, 620px) / -2);
+  pointer-events: none;
+  animation: fade 1400ms ease both;
+}
+.intro-floral-top {
+  top: calc(-34px + env(safe-area-inset-top, 0px));
+}
+.intro-floral-bottom {
+  bottom: calc(-34px + env(safe-area-inset-bottom, 0px));
+}
+
 .intro-copy {
+  position: relative;
+  z-index: 1;
   text-align: center;
-  animation: fade 1200ms var(--ease-out) both;
 }
 .intro-kicker {
   font-size: 13px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ink-soft);
+  animation: fade 1000ms ease both;
 }
-.intro-names {
-  margin-top: 6px;
+
+/* Names write themselves in ink: the outline is traced, then the fill flows in. */
+.ink-names {
+  display: block;
+  width: min(88vw, 400px);
+  height: auto;
+  margin: 2px auto 0;
+  overflow: visible;
+}
+.ink-names text {
   font-family: var(--font-script);
-  font-size: clamp(44px, 13vw, 64px);
-  line-height: 1.2;
-  color: var(--emerald);
+  font-size: 96px;
+  fill: var(--emerald);
+  fill-opacity: 0;
+  stroke: var(--emerald);
+  stroke-width: 1.1;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
 }
-.intro-names span {
+.ink-names .ink-amp {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.6em;
-  color: var(--gold);
+  font-size: 56px;
+  fill: var(--gold);
+  stroke: var(--gold);
+}
+.ink-names[data-inked='true'] text {
+  animation:
+    ink-draw 2200ms ease-in-out forwards,
+    ink-fill 900ms ease-out 1400ms forwards;
+}
+@keyframes ink-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ink-fill {
+  to {
+    fill-opacity: 1;
+    stroke-width: 0;
+  }
 }
 
 .envelope {
   position: relative;
-  width: min(86vw, 380px);
+  z-index: 1;
+  width: min(84vw, 360px);
   aspect-ratio: 10 / 7;
-  margin-top: 24px;
-  perspective: 1200px;
-  filter: drop-shadow(0 24px 30px rgba(58, 42, 34, 0.22));
-  animation: rise 1000ms var(--ease-out) 200ms both;
+  margin-top: 30px;
+  perspective: 1100px;
+  /* Arrives once the names have been written. */
+  animation: rise 1000ms var(--ease-out) 1500ms both;
 }
 .envelope:disabled {
   cursor: default;
 }
 
+.env-shadow,
 .env-back,
 .env-pocket,
 .env-flap,
 .env-letter {
   position: absolute;
 }
+.env-back svg,
+.env-pocket svg,
+.flap-face svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A soft contact shadow instead of filter: drop-shadow, which would flatten the 3D flap. */
+.env-shadow {
+  left: 6%;
+  right: 6%;
+  bottom: -22px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(58, 42, 34, 0.32), transparent);
+}
 
 .env-back {
   inset: 0;
   z-index: 0;
-  border-radius: 10px;
-  background: var(--emerald-deep);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
 .env-letter {
   z-index: 2;
-  top: 5%;
-  left: 6%;
-  right: 6%;
-  bottom: 5%;
+  top: 4%;
+  left: 5%;
+  right: 5%;
+  bottom: 4%;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding-top: 7%;
   gap: 2px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--paper);
-  box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 7px var(--gold-light);
+  box-shadow:
+    inset 0 0 0 6px var(--paper),
+    inset 0 0 0 7px var(--gold-light),
+    0 1px 3px rgba(0, 0, 0, 0.15);
 }
 .letter-bismillah {
   font-size: 15px;
@@ -221,59 +299,53 @@ main {
 .env-pocket {
   inset: 0;
   z-index: 3;
-  border-radius: 10px;
-  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
-  background: linear-gradient(170deg, #275a4a, var(--emerald) 60%);
-}
-.env-pocket::before {
-  content: '';
-  position: absolute;
-  inset: 8px;
-  border: 1px solid rgba(217, 184, 119, 0.55);
-  border-radius: 4px;
-}
-.env-pocket svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.env-pocket path {
-  fill: none;
-  stroke: var(--gold-light);
-  stroke-width: 0.6;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.8;
+  border-radius: 6px;
+  overflow: hidden;
 }
 
-/* The flap: gold triangle with an emerald triangle inset on top, leaving a thin gold rim. */
+.fold-line {
+  fill: none;
+  stroke: var(--gold-light);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.85;
+}
+.fold-line-soft {
+  opacity: 0.35;
+}
+
+/* The flap is a two-faced card turning in 3D. Each face hides when it turns away. */
 .env-flap {
   z-index: 4;
   top: 0;
   left: 0;
   right: 0;
-  height: 60%;
+  height: 57.14%; /* 40/70 of the envelope: the flap's tip meets the folds */
   transform-origin: 50% 0;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: var(--gold-light);
-  border-radius: 10px 10px 0 0;
+  transform-style: preserve-3d;
 }
-.env-flap::after {
-  content: '';
+.flap-face {
   position: absolute;
-  inset: 0 3px 3px;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: linear-gradient(180deg, #2b5f4f, var(--emerald-deep));
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flap-front svg {
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+.flap-back {
+  transform: rotateX(180deg);
+  opacity: 0; /* shown by the opening sequence once the flap passes edge-on */
 }
 
+/* The wax seal rides on the flap, so it lifts away with it. */
 .env-seal {
   position: absolute;
-  z-index: 5;
-  top: 60%;
+  top: 80%;
   left: 50%;
-  width: 78px;
-  height: 78px;
-  margin: -39px 0 0 -39px;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -294,7 +366,7 @@ main {
 }
 .env-seal span {
   font-family: var(--font-serif);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 500;
   letter-spacing: 0.02em;
   color: #ecd39b;
@@ -310,21 +382,51 @@ main {
 }
 
 .intro-hint {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: #7d5f2e; /* deeper gold: readable on ivory (~5:1), still in the palette */
-  animation: breathe 2.4s ease-in-out 1.2s infinite both;
+  animation:
+    fade 800ms ease 2300ms both,
+    breathe 2.4s ease-in-out 3100ms infinite;
 }
 
 @keyframes breathe {
   0%,
   100% {
-    opacity: 0.7;
+    opacity: 1;
   }
   50% {
-    opacity: 1;
+    opacity: 0.7;
+  }
+}
+
+/* ============ Florals ============ */
+.floral {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+/* Each spray sways from where it joins the centre, like stems in a breeze. */
+.floral .sway {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+.floral .sway-alt {
+  animation-duration: 8.5s;
+  animation-delay: -3s;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-1.4deg);
+  }
+  to {
+    transform: rotate(1.8deg);
   }
 }
 
@@ -390,6 +492,7 @@ main {
 }
 
 .arch {
+  position: relative;
   --w: min(calc(100vw - 32px), 440px);
   width: var(--w);
   padding: 10px;
@@ -397,6 +500,15 @@ main {
   border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 18px 18px;
   background: linear-gradient(180deg, rgba(251, 247, 239, 0.95), rgba(251, 247, 239, 0.85));
   box-shadow: 0 30px 60px -30px rgba(58, 42, 34, 0.35);
+}
+.arch-crown {
+  position: absolute;
+  z-index: 1;
+  top: -40px;
+  left: 50%;
+  width: calc(var(--w) * 1.08);
+  margin-left: calc(var(--w) * -0.54);
+  pointer-events: none;
 }
 .arch-inner {
   display: flex;
@@ -656,11 +768,26 @@ main {
 
 /* Event */
 .event {
+  position: relative;
   padding: 10px;
   border: 1px solid var(--gold);
   border-radius: 22px;
   background: var(--paper);
   box-shadow: 0 30px 60px -36px rgba(58, 42, 34, 0.4);
+}
+.event-sprig {
+  position: absolute;
+  z-index: 1;
+  top: -22px;
+  left: -14px;
+  width: 140px;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.event-sprig-end {
+  left: auto;
+  right: -14px;
+  transform: scaleX(-1) rotate(-8deg);
 }
 .event + .event {
   margin-top: 20px;
@@ -763,7 +890,8 @@ main {
 
 /* Footer */
 .footer {
-  padding: 24px 16px calc(72px + env(safe-area-inset-bottom, 0px));
+  padding: 24px 0 calc(72px + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
   text-align: center;
 }
 .footer-inner {
@@ -783,6 +911,10 @@ main {
   font-style: italic;
   font-size: 0.55em;
   color: var(--gold);
+}
+.footer-floral {
+  width: min(110vw, 560px);
+  margin-top: 18px;
 }
 .footer-date {
   font-size: 13px;
@@ -913,6 +1045,14 @@ main {
   .petals,
   .scroll-cue i {
     display: none;
+  }
+  .floral .sway,
+  .ink-names[data-inked='true'] text {
+    animation: none;
+  }
+  .ink-names text {
+    fill-opacity: 1;
+    stroke-width: 0;
   }
   .intro-hint,
   .music[data-playing='true'] .music-bars i {

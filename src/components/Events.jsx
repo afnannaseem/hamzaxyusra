@@ -1,5 +1,6 @@
 import Reveal from './Reveal.jsx';
 import Countdown from './Countdown.jsx';
+import { Sprig } from './Floral.jsx';
 import { events } from '../data.js';
 import { fullDate, time } from '../format.js';
 
@@ -24,6 +25,8 @@ export default function Events() {
 
         {events.map((e) => (
           <Reveal key={e.name} className="event">
+            <Sprig className="event-sprig" />
+            <Sprig className="event-sprig event-sprig-end" />
             <div className="event-frame">
               <p className="event-ar" lang="ar" dir="rtl">
                 {e.arabic}
