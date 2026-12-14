@@ -37,7 +37,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <a href="#verse" className="scroll-cue enter enter-fade" style={{ '--d': '700ms' }}>
+      <a href="#invite" className="scroll-cue enter enter-fade" style={{ '--d': '700ms' }}>
         <span>Scroll</span>
         <i aria-hidden />
       </a>

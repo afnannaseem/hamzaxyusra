@@ -3,7 +3,7 @@ import { couple, families, message } from '../data.js';
 
 export default function Invitation() {
   return (
-    <section className="section">
+    <section className="section" id="invite">
       <Reveal className="section-head">
         <p className="label">Together with their families</p>
         <h2 className="section-title">You are invited</h2>

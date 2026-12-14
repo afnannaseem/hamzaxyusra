@@ -3,7 +3,6 @@ import Intro from './components/Intro.jsx';
 import MusicToggle from './components/MusicToggle.jsx';
 import Petals from './components/Petals.jsx';
 import Hero from './components/Hero.jsx';
-import Verse from './components/Verse.jsx';
 import Invitation from './components/Invitation.jsx';
 import Events from './components/Events.jsx';
 import Closing from './components/Closing.jsx';
@@ -71,7 +70,6 @@ export default function App() {
 
       <main inert={!revealed || undefined}>
         <Hero />
-        <Verse />
         <Invitation />
         <Events />
         <Closing />

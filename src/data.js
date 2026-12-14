@@ -1,4 +1,4 @@
-// Every detail of the invitation lives here. Replace the placeholder values marked ✎.
+// Every detail of the invitation lives here.
 
 export const couple = {
   groom: 'Hamza',
@@ -14,38 +14,36 @@ export const music = '/music/song.mp3';
 export const musicStart = 15;
 
 export const families = {
-  // ✎ Parents' names as they should appear on the card.
   groom: {
     label: "Groom's Family",
     relation: 'Son of',
-    parents: 'Mr. & Mrs. Ahmed Khan',
+    parents: 'Mr. & Mrs. Mohammad Naseem',
   },
   bride: {
     label: "Bride's Family",
     relation: 'Daughter of',
-    parents: 'Mr. & Mrs. Imran Ali',
+    parents: 'Mr. & Mrs. Faheem',
   },
 };
 
 export const events = [
   {
-    // ✎ Date and times use the venue's local time.
+    // Date and time use the venue's local time (Pakistan, UTC+5).
     name: 'Nikkah',
     arabic: 'نِكاح',
-    start: '2027-01-15T19:00:00+05:00',
-    end: '2027-01-15T22:00:00+05:00',
-    timeNote: 'Nikkah at 7:00 PM · Dinner to follow',
-    venue: 'The Grand Marquee',
-    address: 'Main Boulevard, Gulberg III, Lahore',
-    mapUrl: 'https://maps.google.com/?q=Gulberg+III+Lahore',
+    start: '2026-12-26T13:00:00+05:00',
+    timeNote: 'Nikkah at 1:00 PM · Lunch to follow',
+    venue: 'Executive Club',
+    address: 'Punjab University, Lahore',
+    mapUrl: 'https://maps.app.goo.gl/a9XJH9esE8FWgbbp8',
   },
 ];
 
-// ✎ RSVP over WhatsApp. Use the full number with country code and no "+" or spaces (e.g. 923001234567).
+// RSVP over WhatsApp. Use the full number with country code and no "+" or spaces (e.g. 923001234567).
 // Leave empty ('') to hide the RSVP button.
 export const rsvp = {
   whatsapp: '',
-  by: 'Kindly confirm by 5 January 2027',
+  by: 'Kindly confirm by 20 December 2026',
 };
 
 export const message =

@@ -27,10 +27,6 @@ export default function Closing() {
 
       <section className="section">
         <Reveal className="dua">
-          <p className="dua-ar" lang="ar" dir="rtl">
-            بَارَكَ ٱللَّٰهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-          </p>
-          <p className="dua-en">“May Allah bless you, shower His blessings upon you, and unite you both in goodness.”</p>
           <p className="dua-note">Your presence and your duas would mean the world to us.</p>
         </Reveal>
       </section>

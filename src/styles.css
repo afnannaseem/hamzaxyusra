@@ -308,17 +308,18 @@ main {
 }
 
 .intro-hint {
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #7d5f2e; /* deeper gold: readable on ivory (~5:1), still in the palette */
   animation: breathe 2.4s ease-in-out 1.2s infinite both;
 }
 
 @keyframes breathe {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.7;
   }
   50% {
     opacity: 1;
@@ -557,51 +558,6 @@ main {
   color: var(--emerald);
 }
 
-/* Verse */
-.verse-card {
-  padding: 40px 24px;
-  border-radius: 18px;
-  background: var(--emerald);
-  background-image: var(--pattern), linear-gradient(160deg, #285c4c, var(--emerald-deep));
-  color: var(--paper);
-  position: relative;
-}
-.verse-card::before {
-  content: '';
-  position: absolute;
-  inset: 8px;
-  border: 1px solid rgba(217, 184, 119, 0.6);
-  border-radius: 12px;
-  pointer-events: none;
-}
-.verse-ar {
-  text-wrap: balance;
-  font-size: clamp(24px, 6.6vw, 30px);
-  line-height: 2;
-  color: var(--gold-pale);
-}
-.verse-card .ornament line,
-.verse-card .ornament rect {
-  stroke: var(--gold-light);
-}
-.verse-card .ornament circle {
-  fill: var(--gold-light);
-}
-.verse-en {
-  margin-top: 20px;
-  font-size: 19px;
-  font-style: italic;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-.verse-ref {
-  margin-top: 16px;
-  font-size: 13px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold-light);
-}
-
 /* Invitation */
 .message {
   max-width: 34ch;
@@ -750,16 +706,6 @@ main {
   display: grid;
   gap: 10px;
 }
-.event-google {
-  display: inline-block;
-  margin-top: 12px;
-  font-size: 15px;
-  font-style: italic;
-  color: var(--ink-soft);
-  text-decoration: underline;
-  text-decoration-color: var(--gold-light);
-  text-underline-offset: 3px;
-}
 
 /* Buttons */
 .btn {
@@ -786,10 +732,6 @@ main {
   background: var(--emerald);
   color: var(--paper);
 }
-.btn-outline {
-  border: 1px solid var(--gold);
-  color: var(--emerald);
-}
 .btn-wide {
   width: 100%;
   max-width: 340px;
@@ -799,33 +741,16 @@ main {
   .btn-solid:hover {
     background: var(--emerald-deep);
   }
-  .btn-outline:hover {
-    background: rgba(217, 184, 119, 0.15);
-  }
 }
 
-/* RSVP + dua */
+/* RSVP + closing note */
 .rsvp-by {
   margin: -16px 0 24px;
   font-style: italic;
   color: var(--ink-soft);
 }
 
-.dua-ar {
-  text-wrap: balance;
-  font-size: clamp(24px, 7vw, 30px);
-  line-height: 1.9;
-  color: var(--emerald);
-}
-.dua-en {
-  margin-top: 12px;
-  font-size: 19px;
-  font-style: italic;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-}
 .dua-note {
-  margin-top: 24px;
   font-size: 20px;
 }
 
