@@ -11,7 +11,7 @@ export const timeZone = 'Asia/Karachi';
 // Background music. Put your audio file at public/music/song.mp3 (or change the path).
 export const music = '/music/song.mp3';
 // Second to start the song from. It also loops back to this point, so the intro never plays.
-export const musicStart = 15;
+export const musicStart = 6;
 
 export const families = {
   groom: {
@@ -33,9 +33,9 @@ export const events = [
     arabic: 'نِكاح',
     start: '2026-12-26T13:00:00+05:00',
     timeNote: 'Nikkah at 1:00 PM · Lunch to follow',
-    venue: 'Executive Club',
+    venue: 'Hailey College of Commerce',
     address: 'Punjab University, Lahore',
-    mapUrl: 'https://maps.app.goo.gl/a9XJH9esE8FWgbbp8',
+    mapUrl: 'https://maps.app.goo.gl/13rQYG18GzqYHQxQA',
   },
 ];
 
