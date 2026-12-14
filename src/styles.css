@@ -50,6 +50,8 @@ body {
   font-family: var(--font-serif);
   font-size: 18px;
   line-height: 1.6;
+  /* Cormorant defaults to old-style figures, where "1" reads like a small-cap "I". */
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
