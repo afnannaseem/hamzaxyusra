@@ -7,7 +7,7 @@ import Verse from './components/Verse.jsx';
 import Invitation from './components/Invitation.jsx';
 import Events from './components/Events.jsx';
 import Closing from './components/Closing.jsx';
-import { music } from './data.js';
+import { music, musicStart } from './data.js';
 
 export default function App() {
   const audio = useRef(null);
@@ -37,7 +37,18 @@ export default function App() {
   }, [revealed]);
 
   function startMusic() {
-    audio.current?.play().catch(() => {});
+    const el = audio.current;
+    if (!el) return;
+    // Seek before playing. If the file's metadata hasn't loaded yet, seek as soon as it has.
+    if (el.readyState >= 1) el.currentTime = musicStart;
+    else el.addEventListener('loadedmetadata', () => (el.currentTime = musicStart), { once: true });
+    el.play().catch(() => {});
+  }
+
+  function loopMusic() {
+    const el = audio.current;
+    el.currentTime = musicStart;
+    el.play().catch(() => {});
   }
 
   function toggleMusic() {
@@ -71,8 +82,8 @@ export default function App() {
       <audio
         ref={audio}
         src={music}
-        loop
         preload="auto"
+        onEnded={loopMusic}
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onError={() => setHasMusic(false)}

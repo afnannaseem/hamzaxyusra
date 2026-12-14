@@ -10,6 +10,8 @@ export const timeZone = 'Asia/Karachi';
 
 // Background music. Put your audio file at public/music/song.mp3 (or change the path).
 export const music = '/music/song.mp3';
+// Second to start the song from. It also loops back to this point, so the intro never plays.
+export const musicStart = 15;
 
 export const families = {
   // ✎ Parents' names as they should appear on the card.
