@@ -24,7 +24,7 @@ export default function Countdown({ target }) {
   }, [target]);
 
   if (state.done) {
-    return <p className="countdown-done">Alhamdulillah — the day is here.</p>;
+    return <p className="countdown-done">Alhamdulillah - the day is here.</p>;
   }
 
   return (
