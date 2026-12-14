@@ -22,7 +22,7 @@ export const families = {
   bride: {
     label: "Bride's Family",
     relation: 'Daughter of',
-    parents: 'Mr. & Mrs. Faheem',
+    parents: 'Mr. & Mrs. Faheem Awan',
   },
 };
 
