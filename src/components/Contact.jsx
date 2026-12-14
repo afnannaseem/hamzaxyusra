@@ -39,7 +39,7 @@ export default function Contact() {
               <Arrow />
             </a>
             <button type="button" className="btn btn-ghost btn-large copy" data-copied={copied} onClick={copy}>
-              {/* Both labels share one grid cell: no width jump, and a blurred crossfade between them. */}
+              {/* Both labels share one grid cell: no width jump, and a blurred crossfade between them and. */}
               <span className="copy-label" aria-hidden={copied}>
                 Copy email
               </span>
