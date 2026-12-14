@@ -1,4 +1,4 @@
-import Reveal from './Reveal.jsx';
+import Reveal, { useInView } from './Reveal.jsx';
 import Ornament from './Ornament.jsx';
 import { Garland } from './Floral.jsx';
 import { couple, events, rsvp } from '../data.js';
@@ -26,13 +26,8 @@ export default function Closing() {
         </section>
       )}
 
-      <section className="section">
-        <Reveal className="dua">
-          <p className="dua-note">Your presence and your duas would mean the world to us.</p>
-        </Reveal>
-      </section>
-
       <footer className="footer">
+        <ClosingNote />
         <Reveal className="footer-inner">
           <Ornament />
           <p className="footer-names">
@@ -43,5 +38,16 @@ export default function Closing() {
         </Reveal>
       </footer>
     </>
+  );
+}
+
+// Writes itself in ink, like the names on the envelope, the first time the last page comes into view.
+function ClosingNote() {
+  const ref = useInView();
+  return (
+    <svg ref={ref} className="ink-closing" viewBox="0 0 640 210" role="img" aria-label="We can't wait for you to be part of our happiness.">
+      <text x="320" y="86" textAnchor="middle">We can&rsquo;t wait for you</text>
+      <text x="320" y="176" textAnchor="middle">to be part of our happiness</text>
+    </svg>
   );
 }

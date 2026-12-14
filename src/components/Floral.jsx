@@ -182,14 +182,14 @@ export function Sprig({ className = '' }) {
   );
 }
 
-// The envelope liner: dusty rose paper with a fine gold lattice and a tiny gold point at each crossing.
+// The envelope liner: soft sage paper with a fine gold lattice and a tiny gold point at each crossing.
 // Deep enough to read against the green envelope, quiet enough to stay elegant.
 export function LinerPattern({ id }) {
   return (
     <pattern id={id} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <rect width="8" height="8" fill="#c98f8c" />
-      <path d="M0 0H8M0 0V8" stroke="#f1d9a8" strokeWidth="0.22" opacity="0.6" />
-      <circle r="0.55" fill="#f1d9a8" opacity="0.85" />
+      <rect width="8" height="8" fill="#9fb39a" />
+      <path d="M0 0H8M0 0V8" stroke="#f6e7c4" strokeWidth="0.22" opacity="0.7" />
+      <circle r="0.55" fill="#f6e7c4" opacity="0.9" />
     </pattern>
   );
 }
