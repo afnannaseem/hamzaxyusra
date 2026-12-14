@@ -1,25 +1,24 @@
 import Ornament from './Ornament.jsx';
 import { Garland } from './Floral.jsx';
-import { couple, events } from '../data.js';
+import { couple, events, families } from '../data.js';
 import { day, month, weekday, year } from '../format.js';
 
 const nikkah = events[0];
 
 // Entrance runs once the envelope hands off (see .is-open in styles.css).
-// Names lead; the Bismillah and ornament fade with them; supporting lines follow on shrinking gaps.
+// Names lead; the hosting line and ornament fade with them; supporting lines follow on shrinking gaps.
 export default function Hero() {
   return (
     <section className="hero">
       <div className="arch">
         <Garland className="arch-crown enter enter-fade" />
         <div className="arch-inner">
-          <p className="bismillah enter enter-fade" lang="ar" dir="rtl">
-            بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-          </p>
-          <p className="bismillah-en enter enter-fade">In the name of Allah, the Most Gracious, the Most Merciful</p>
-
+          <p className="hero-blessing enter enter-fade">With the blessings of Allah</p>
+          <p className="hero-hosts enter enter-fade">{families.groom.parents}</p>
           <p className="hero-kicker enter" style={{ '--d': '140ms' }}>
-            The Nikkah of
+            request the pleasure of your company
+            <br />
+            at the Nikkah of their son
           </p>
 
           <h1 className="names enter enter-lead">
@@ -38,11 +37,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      <a href="#invite" className="scroll-cue enter enter-fade" style={{ '--d': '700ms' }}>
-        <span>Scroll</span>
-        <i aria-hidden />
-      </a>
     </section>
   );
 }

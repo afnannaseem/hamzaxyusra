@@ -6,6 +6,8 @@ import { useId } from 'react';
 const tones = {
   blush: ['#fde9e6', '#f2bfbc', '#d98d95', '#b45f6f'],
   peach: ['#fff0e2', '#f7c9a6', '#e49e78', '#c0704f'],
+  // Green-tinged white, like lisianthus: pairs with ivory so an all-white bouquet still has depth.
+  cream: ['#ffffff', '#eef1e3', '#c5cdb0', '#8f9c78'],
   ivory: ['#fffdf6', '#f5e7cf', '#dcc39c', '#b3925f'],
 };
 
@@ -100,7 +102,7 @@ function Blossom({ x, y, s = 1, color = '#fffaf0' }) {
 }
 
 // One side of a garland, growing rightward from (0, 0).
-function Spray({ uid, a = 'peach', b = 'ivory', c = 'blush' }) {
+function Spray({ uid, a = 'ivory', b = 'cream', c = 'ivory' }) {
   const p = { uid };
   return (
     <g>
@@ -139,16 +141,16 @@ export function Garland({ className = '', flip = false }) {
         </g>
         <g transform="scale(-1 1)">
           <g className="sway sway-alt">
-            <Spray uid={uid} a="blush" b="peach" c="ivory" />
+            <Spray uid={uid} a="cream" b="ivory" c="cream" />
           </g>
         </g>
         <Leaf {...p} x={-8} y={10} len={40} rot={112} />
         <Leaf {...p} x={8} y={10} len={40} rot={68} tone="leafLight" />
         <Leaf {...p} x={-14} y={-14} len={30} rot={-130} tone="sage" />
         <Leaf {...p} x={14} y={-14} len={30} rot={-50} />
-        <Rose {...p} x={-30} y={-2} s={0.9} tone="peach" rot={-20} />
+        <Rose {...p} x={-30} y={-2} s={0.9} tone="cream" rot={-20} />
         <Rose {...p} x={30} y={-2} s={0.9} tone="ivory" rot={25} />
-        <Rose {...p} x={0} y={4} s={1.3} tone="blush" />
+        <Rose {...p} x={0} y={4} s={1.3} tone="ivory" />
         <Blossom x={-16} y={-22} />
         <Blossom x={17} y={-22} s={0.9} />
         <Blossom x={-46} y={14} s={0.8} />
@@ -171,8 +173,8 @@ export function Sprig({ className = '' }) {
         <Leaf {...p} x={30} y={3} len={30} rot={42} tone="leafLight" />
         <Leaf {...p} x={70} y={5} len={30} rot={-30} />
         <Leaf {...p} x={100} y={10} len={24} rot={40} tone="sage" />
-        <Bud {...p} x={118} y={14} rot={80} s={0.8} tone="peach" />
-        <Rose {...p} x={14} y={0} s={0.9} tone="blush" />
+        <Bud {...p} x={118} y={14} rot={80} s={0.8} tone="cream" />
+        <Rose {...p} x={14} y={0} s={0.9} tone="ivory" />
         <Blossom x={56} y={-12} />
         <Blossom x={88} y={-4} s={0.8} />
       </g>

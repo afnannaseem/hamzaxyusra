@@ -8,6 +8,7 @@
   --font-arabic: 'Amiri', 'Geeza Pro', serif;
 
   --ivory: #f5eee2;
+  --pistachio: #edf3e3; /* page background: very light pistachio green */
   --paper: #fbf7ef;
   --ink: #3a2a22;
   --ink-soft: #6e5a4c;
@@ -44,12 +45,12 @@ html.locked body {
 body {
   margin: 0;
   min-height: 100svh;
-  background-color: var(--ivory);
+  background-color: var(--pistachio);
   background-image:
     radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
-    radial-gradient(circle at 0% 20%, rgba(242, 191, 188, 0.28), transparent 35%),
-    radial-gradient(circle at 100% 55%, rgba(155, 185, 143, 0.22), transparent 35%),
-    radial-gradient(circle at 0% 90%, rgba(247, 201, 166, 0.25), transparent 35%),
+    radial-gradient(circle at 0% 20%, rgba(190, 214, 168, 0.35), transparent 35%),
+    radial-gradient(circle at 100% 55%, rgba(255, 255, 255, 0.6), transparent 35%),
+    radial-gradient(circle at 0% 90%, rgba(176, 207, 170, 0.32), transparent 35%),
     var(--pattern);
   color: var(--ink);
   font-family: var(--font-serif);
@@ -130,10 +131,10 @@ main {
   justify-content: center;
   gap: 22px;
   padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px));
-  background-color: var(--ivory);
+  background-color: var(--pistachio);
   background-image:
     radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.85), transparent 60%),
-    radial-gradient(circle at 0% 0%, rgba(242, 191, 188, 0.35), transparent 40%),
+    radial-gradient(circle at 0% 0%, rgba(190, 214, 168, 0.4), transparent 40%),
     radial-gradient(circle at 100% 100%, rgba(155, 185, 143, 0.3), transparent 40%),
     var(--pattern);
   overflow: hidden;
@@ -389,7 +390,7 @@ main {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #7d5f2e; /* deeper gold: readable on ivory (~5:1), still in the palette */
+  color: #7d5f2e; /* deeper gold: readable on the light green (~5:1), still in the palette */
   animation:
     fade 800ms ease 2300ms both,
     breathe 2.4s ease-in-out 3100ms infinite;
@@ -521,26 +522,26 @@ main {
   background-image: radial-gradient(ellipse at 50% 0%, rgba(217, 184, 119, 0.16), transparent 60%);
 }
 
-.bismillah {
-  text-wrap: balance;
-  font-size: clamp(24px, 7vw, 30px);
-  line-height: 1.6;
-  color: var(--emerald);
-}
-.bismillah-en {
-  margin-top: 4px;
-  max-width: 26ch;
-  font-size: 14px;
-  font-style: italic;
-  color: var(--ink-soft);
-}
-
-.hero-kicker {
-  margin-top: 32px;
+.hero-blessing {
   font-size: 13px;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--gold);
+}
+.hero-hosts {
+  margin-top: 10px;
+  font-size: clamp(22px, 6.4vw, 27px);
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--emerald);
+  text-wrap: balance;
+}
+.hero-kicker {
+  margin-top: 10px;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--ink-soft);
 }
 
 .names {
@@ -618,33 +619,64 @@ main {
   color: var(--emerald);
 }
 
-.scroll-cue {
-  display: flex;
-  flex-direction: column;
+/* Fixed "scroll down" pill: the hero fills the phone screen, so the page needs to say there's more. */
+.scroll-hint {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  height: 44px;
+  padding: 0 6px 0 18px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(251, 247, 239, 0.94);
+  box-shadow: 0 10px 24px -10px rgba(31, 74, 61, 0.45);
   font-size: 12px;
-  letter-spacing: 0.28em;
+  font-weight: 600;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--emerald);
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 400ms var(--ease-out);
 }
-.scroll-cue i {
-  width: 1px;
-  height: 36px;
-  background: linear-gradient(var(--gold), transparent);
-  transform-origin: top;
-  animation: cue 2.2s var(--ease-in-out) infinite;
+.scroll-hint[data-visible='true'] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+  /* Arrives after the hero has settled; leaves immediately when the guest scrolls. */
+  transition-delay: 900ms;
 }
-@keyframes cue {
-  0% {
-    transform: scaleY(0);
+.scroll-hint[data-visible='true']:active {
+  transform: translate(-50%, 0) scale(0.97);
+  transition-delay: 0ms;
+  transition-duration: 160ms;
+}
+.scroll-hint-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--emerald);
+  color: var(--paper);
+}
+.scroll-hint-arrow svg {
+  animation: nudge 1.6s var(--ease-in-out) infinite;
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(-2px);
   }
   50% {
-    transform: scaleY(1);
-  }
-  100% {
-    transform: scaleY(1);
-    opacity: 0;
+    transform: translateY(3px);
   }
 }
 
@@ -1011,7 +1043,8 @@ main {
   width: var(--size);
   height: var(--size);
   border-radius: 100% 0 100% 0;
-  background: linear-gradient(135deg, #f3d6cf, var(--blush));
+  background: linear-gradient(135deg, #ffffff, #e3ead8);
+  box-shadow: 0 0 0 0.5px rgba(143, 156, 120, 0.35);
   opacity: 0.7;
   animation: fall var(--dur) linear var(--delay) infinite;
 }
@@ -1042,9 +1075,11 @@ main {
     transform: none;
     transition: opacity 500ms ease;
   }
-  .petals,
-  .scroll-cue i {
+  .petals {
     display: none;
+  }
+  .scroll-hint-arrow svg {
+    animation: none;
   }
   .floral .sway,
   .ink-names[data-inked='true'] text {

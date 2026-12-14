@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Intro from './components/Intro.jsx';
 import MusicToggle from './components/MusicToggle.jsx';
 import Petals from './components/Petals.jsx';
+import ScrollHint from './components/ScrollHint.jsx';
 import Hero from './components/Hero.jsx';
 import Invitation from './components/Invitation.jsx';
 import Events from './components/Events.jsx';
@@ -74,6 +75,8 @@ export default function App() {
         <Events />
         <Closing />
       </main>
+
+      <ScrollHint visible={introDone} />
 
       {hasMusic && <MusicToggle playing={playing} onToggle={toggleMusic} visible={revealed} />}
 
