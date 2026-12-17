@@ -31,11 +31,11 @@ export const events = [
     // Date and time use the venue's local time (Pakistan, UTC+5).
     name: 'Nikkah',
     arabic: 'نِكاح',
-    start: '2026-12-26T13:00:00+05:00',
-    timeNote: 'Nikkah at 1:00 PM · Lunch to follow',
-    venue: 'Hailey College of Commerce',
+    start: '2026-12-26T12:30:00+05:00',
+    timeNote: 'Nikkah at 12:30 PM · Lunch to follow',
+    venue: 'Executive Club',
     address: 'Punjab University, Lahore',
-    mapUrl: 'https://maps.app.goo.gl/13rQYG18GzqYHQxQA',
+    mapUrl: 'https://maps.app.goo.gl/a9XJH9esE8FWgbbp8',
   },
 ];
 
